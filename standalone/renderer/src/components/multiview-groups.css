@@ -1,0 +1,114 @@
+.rh-multiview-groups-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.rh-multiview-groups-toggle:hover,
+.rh-multiview-groups-toggle[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--white) 3%, transparent);
+  color: var(--text-primary);
+}
+.rh-multiview-groups-toggle small {
+  color: var(--text-tertiary);
+  font-size: 10px;
+}
+.rh-multiview-groups-toggle[aria-expanded="true"] > svg:last-child {
+  transform: rotate(90deg);
+}
+.rh-multiview-groups {
+  padding: 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-secondary) 45%, var(--bg-primary));
+}
+.rh-saved-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+}
+.rh-saved-groups > article {
+  display: flex;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  min-width: 0;
+}
+.rh-group-open {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  background: transparent;
+  text-align: left;
+  color: var(--text-primary);
+  border-radius: 8px 0 0 8px;
+}
+.rh-group-open:hover {
+  background: var(--bg-tertiary);
+}
+.rh-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rh-group-heading strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+.rh-group-heading small {
+  color: var(--text-secondary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.rh-group-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+.rh-group-channels > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  min-width: 0;
+}
+.rh-group-channels > span[data-live="false"] {
+  opacity: 0.45;
+}
+.rh-group-channels .mv-platform-logo {
+  width: 12px;
+  height: 12px;
+}
+.rh-group-channels > span > span {
+  overflow-wrap: anywhere;
+}
+.rh-group-auto {
+  color: var(--text-accent);
+  font-size: 10px;
+}
+.rh-group-remove {
+  flex: none;
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--text-tertiary);
+  width: 30px;
+  height: 30px;
+  margin: 5px 5px 0 0;
+  border-radius: 5px;
+}
+.rh-group-remove:hover {
+  color: var(--color-error);
+  background: var(--bg-tertiary);
+}

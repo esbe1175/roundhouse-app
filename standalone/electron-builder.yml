@@ -1,0 +1,59 @@
+appId: local.roundhouse.app
+productName: Roundhouse
+directories:
+  output: dist
+  buildResources: resources
+files:
+  - standalone/out/**
+  - package.json
+extraMetadata:
+  main: standalone/out/main/index.js
+  license: MIT
+extraResources:
+  - from: standalone/README.md
+    to: README.md
+  - from: standalone/LICENSE
+    to: licenses/Roundhouse-MIT.txt
+  - from: standalone/THIRD_PARTY_NOTICES.md
+    to: licenses/THIRD_PARTY_NOTICES.md
+  - from: standalone/licenses/Iconoir-MIT.txt
+    to: licenses/components/Iconoir-MIT.txt
+  - from: standalone/renderer/src/assets/ICON_SOURCES.md
+    to: licenses/components/Iconoir-SOURCES.md
+  - from: resources/player
+    to: player
+  - from: resources/licenses
+    to: licenses/components
+    filter:
+      - mpv-*.txt
+      - FFmpeg-*.txt
+      - daisyUI-MIT.txt
+      - Tailwind-CSS-MIT.txt
+  - from: .cache/notices
+    to: licenses/generated
+  - from: resources/mpv
+    to: mpv
+  - from: native/build/Release/roundhouse_host.node
+    to: native/roundhouse_host.node
+  - from: resources/icons
+    to: icons
+    filter:
+      - Roundhouse*.png
+      - win/Roundhouse.ico
+      - win/Roundhouse-Tray-*.ico
+win:
+  executableName: Roundhouse
+  icon: resources/icons/win/Roundhouse.ico
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  artifactName: Roundhouse-${version}-setup.${ext}
+  shortcutName: Roundhouse
+  uninstallDisplayName: Roundhouse
+  createDesktopShortcut: true
+  deleteAppDataOnUninstall: false
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+npmRebuild: false
+publish: null

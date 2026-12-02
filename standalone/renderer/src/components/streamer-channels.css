@@ -1,0 +1,105 @@
+.rh-card-identity {
+  width: 100%;
+  text-align: left;
+  color: var(--text-primary);
+  background: transparent;
+  border-radius: 0;
+}
+.rh-card-identity:hover strong {
+  color: var(--text-accent);
+}
+.rh-streamer-card .rh-card-identity strong {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.rh-card-identity:focus-visible {
+  outline-offset: -3px;
+}
+.rh-streamer-channels-dialog .rh-dialog-heading h2 {
+  overflow-wrap: anywhere;
+}
+.rh-channel-panel-label {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.rh-linked-channels {
+  margin-top: 20px;
+}
+.rh-linked-channels > article {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-primary);
+}
+.rh-linked-channel-identity {
+  min-width: 0;
+  flex: 1;
+}
+.rh-linked-channel-identity strong {
+  display: block;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.rh-linked-channel-identity small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  overflow-wrap: anywhere;
+}
+.rh-linked-channel-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 4px;
+}
+.rh-channel-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  color: var(--text-tertiary);
+  font-size: 10px;
+}
+.rh-channel-remove-streamer {
+  margin-top: 12px;
+}
+.rh-channel-add-toggle {
+  margin-top: 16px;
+}
+.rh-channel-add-section {
+  margin-top: 8px;
+}
+.rh-channel-add-platforms {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.rh-channel-add-platforms button[aria-pressed="true"] {
+  color: var(--text-accent);
+  background: var(--bg-tertiary);
+}
+.rh-channel-add-platforms .mv-platform-logo {
+  width: 14px;
+  height: 14px;
+}
+.rh-channel-unavailable {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+@media (max-width: 560px) {
+  .rh-linked-channels > article {
+    flex-wrap: wrap;
+  }
+  .rh-linked-channel-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

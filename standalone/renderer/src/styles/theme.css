@@ -1,0 +1,19 @@
+:root,
+.rh-app {
+  color-scheme: dark;
+  --color-base-100: var(--bg-primary);
+  --color-base-200: var(--bg-secondary);
+  --color-base-300: var(--bg-tertiary);
+  --color-base-content: var(--text-primary);
+  --color-primary: var(--text-accent);
+  --color-neutral: var(--bg-active);
+  --color-neutral-content: var(--text-primary);
+  --role-broadcaster: var(--color-warning);
+  --surface-hover: color-mix(in srgb, var(--text-primary) 5%, transparent);
+  --accent-subtle: color-mix(in srgb, var(--text-accent) 8%, transparent);
+  --error-subtle: color-mix(in srgb, var(--color-error) 8%, var(--bg-secondary));
+  --error-border: color-mix(in srgb, var(--color-error) 35%, var(--border-primary));
+  --rail-background: color-mix(in srgb, var(--bg-secondary) 96%, transparent);
+  --backdrop: color-mix(in srgb, var(--black) 65%, transparent);
+  --shadow: color-mix(in srgb, var(--black) 60%, transparent);
+}

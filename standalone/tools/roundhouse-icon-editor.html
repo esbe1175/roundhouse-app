@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roundhouse icon editor</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        color: var(--foreground, light-dark(#171717, #f3f3f3));
+        font: 14px/1.5 var(--font-sans, system-ui, sans-serif);
+      }
+      .icon-editor {
+        --edge: var(--border, light-dark(#d5d5d5, #3a3a3a));
+        --surface: var(--card, light-dark(#f5f5f5, #222));
+        --secondary-text: var(--muted-foreground, light-dark(#525252, #adadad));
+        --mark: #000;
+        --mat: #fff;
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+        gap: clamp(16px, 4vw, 32px);
+        max-width: 860px;
+        margin: 8px auto;
+      }
+      .icon-editor[data-polarity="white"] {
+        --mark: #fff;
+        --mat: #000;
+      }
+      .previews {
+        display: grid;
+        gap: 12px;
+        min-width: 0;
+      }
+      .artboard,
+      .size-tile {
+        display: grid;
+        place-items: center;
+        color: var(--mark);
+      }
+      .icon-editor[data-tile="false"] :is(.artboard, .size-tile) {
+        background: var(--mat);
+        box-shadow: inset 0 0 0 1px var(--edge);
+      }
+      .artboard {
+        width: 100%;
+        box-sizing: border-box;
+        aspect-ratio: 1;
+        border-radius: 16px;
+      }
+      .artboard svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .size-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .size-list li {
+        display: grid;
+        gap: 4px;
+        justify-items: center;
+      }
+      .size-tile {
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+      }
+      .size-list small,
+      .secondary {
+        color: var(--secondary-text);
+        font-size: 12px;
+      }
+      .controls {
+        display: grid;
+        gap: 18px;
+        min-width: 0;
+      }
+      h1 {
+        margin: 0;
+        letter-spacing: -0.035em;
+        font-weight: 650;
+        font-size: 23px;
+        line-height: 1.2;
+      }
+      .control {
+        display: grid;
+        gap: 5px;
+      }
+      .control label {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        font-weight: 550;
+      }
+      output {
+        color: var(--secondary-text);
+        font: 12px var(--font-mono, monospace);
+      }
+      input[type="range"] {
+        width: 100%;
+        margin: 0;
+        min-height: 24px;
+        accent-color: var(--foreground, light-dark(#222, #eee));
+      }
+      .polarity {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+      }
+      .polarity input {
+        margin: 0;
+        width: 16px;
+        height: 16px;
+        accent-color: var(--foreground, light-dark(#222, #eee));
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .action {
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 34px;
+        padding: 5px 11px;
+        border-radius: 7px;
+        border: 1px solid var(--edge);
+        text-decoration: none;
+        color: inherit;
+        background: var(--surface);
+        font: inherit;
+        cursor: pointer;
+      }
+      .action:hover {
+        border-color: var(--secondary-text);
+      }
+      .action-primary {
+        color: var(--background, light-dark(#fff, #161616));
+        background: var(--foreground, light-dark(#171717, #f3f3f3));
+      }
+      .export-note,
+      .copy-state {
+        margin: 0;
+      }
+      .copy-state:empty {
+        display: none;
+      }
+      .svg-source {
+        width: 100%;
+        box-sizing: border-box;
+        resize: vertical;
+        font: 12px var(--font-mono, monospace);
+      }
+      @media (max-width: 520px) {
+        .icon-editor {
+          grid-template-columns: 1fr;
+        }
+        .artboard {
+          aspect-ratio: 5 / 4;
+        }
+        .artboard svg {
+          width: 80%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="icon-editor" id="icon-editor" data-polarity="black" data-tile="true">
+      <section class="previews" aria-label="Icon previews">
+        <div class="artboard">
+          <svg role="img" aria-label="Roundhouse icon">
+            <g id="roundhouse-artwork">
+              <rect id="roundhouse-tile" />
+              <path id="roundhouse-mark" fill="currentColor" />
+            </g>
+          </svg>
+        </div>
+        <ul class="size-list" aria-label="Actual-size previews">
+          <li>
+            <span class="size-tile"
+              ><svg width="16" height="16" aria-hidden="true"><use href="#roundhouse-artwork" /></svg></span
+            ><small>16 px</small>
+          </li>
+          <li>
+            <span class="size-tile"
+              ><svg width="24" height="24" aria-hidden="true"><use href="#roundhouse-artwork" /></svg></span
+            ><small>24 px</small>
+          </li>
+          <li>
+            <span class="size-tile"
+              ><svg width="32" height="32" aria-hidden="true"><use href="#roundhouse-artwork" /></svg></span
+            ><small>32 px</small>
+          </li>
+          <li>
+            <span class="size-tile"
+              ><svg width="48" height="48" aria-hidden="true"><use href="#roundhouse-artwork" /></svg></span
+            ><small>48 px</small>
+          </li>
+        </ul>
+      </section>
+      <section class="controls" aria-labelledby="editor-title">
+        <h1 id="editor-title">Roundhouse icon editor</h1>
+        <div class="control">
+          <label for="stem-radius">Stem and leg rounding <output for="stem-radius" id="stem-value"></output></label>
+          <input type="range" id="stem-radius" min="0" max="48" step="1" value="24" />
+        </div>
+        <div class="control">
+          <label for="bay-radius">Bay corner rounding <output for="bay-radius" id="bay-value"></output></label>
+          <input type="range" id="bay-radius" min="0" max="24" step="1" value="10" />
+        </div>
+        <label class="polarity"><input type="checkbox" id="white-mark" /> White mark on black</label>
+        <label class="polarity"><input type="checkbox" id="include-tile" checked /> Include rounded tile</label>
+        <div class="actions">
+          <a class="action action-primary" id="download-svg" download="roundhouse-icon.svg">Download SVG</a>
+          <button type="button" class="action" id="copy-svg">Copy SVG</button>
+          <button type="button" class="action" id="reset-icon">Reset</button>
+        </div>
+        <p class="export-note secondary" id="export-note"></p>
+        <p class="copy-state secondary" id="copy-state" role="status"></p>
+        <textarea class="svg-source" id="svg-source" rows="4" aria-label="SVG source" readonly hidden></textarea>
+      </section>
+    </main>
+    <script>
+      // Tile-reference geometry, normalized to a 594-unit mark height.
+      const FRAME = [
+        [0, 0],
+        [138.76, 0],
+        [138.76, 278.29],
+        [445.34, 594],
+        [298.07, 594],
+        [138.76, 405.75],
+        [138.76, 594],
+        [0, 594],
+      ];
+      const FRAME_CORNER_WEIGHTS = [1.03, 1.03, 1.85, 0.72, 0.94, 0.09, 1.13, 1.07];
+      const SIZE = 864;
+      const VIEW_BOX = `0 0 ${SIZE} ${SIZE}`;
+      const TILE = { x: 3, y: 3, width: SIZE - 6, height: SIZE - 6, rx: 135, "stroke-width": 6 };
+      // Bay edges alternate between a curved lip and a straight side.
+      const BAYS = [
+        {
+          vertices: [
+            [185.2, -0.6],
+            [277.7, 27.7],
+            [217.8, 133],
+            [166.7, 123.9],
+          ],
+          controls: [[238.8, -3], null, [189.2, 132.7]],
+        },
+        {
+          vertices: [
+            [319.2, 55.1],
+            [381.9, 120.3],
+            [269.5, 183.6],
+            [237.7, 146.6],
+          ],
+          controls: [[362.5, 77.2], null, [259.6, 174.2]],
+        },
+        {
+          vertices: [
+            [405.7, 170.7],
+            [416, 251.1],
+            [277.3, 251.9],
+            [279.4, 200.6],
+          ],
+          controls: [[413, 202.5], null, [285.2, 237.5]],
+        },
+        {
+          vertices: [
+            [397.4, 312.7],
+            [354.7, 389.3],
+            [246, 318.5],
+            [282.2, 268.6],
+          ],
+          controls: [[383.5, 344.5], null, [270.4, 305.7]],
+        },
+      ];
+
+      const format = (number) => Number(number.toFixed(2));
+      const point = ([x, y]) => `${format(x)} ${format(y)}`;
+      const distance = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const offset = ([x, y], [dx, dy], length) => [x + dx * length, y + dy * length];
+      const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+      const direction = (a, b) => {
+        const length = distance(a, b);
+        return [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
+      };
+      const angleBetween = (a, b) => Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1])));
+
+      function edgeAt({ start, handle, end }, t) {
+        const left = handle ? mix(start, handle, t) : start;
+        const right = handle ? mix(handle, end, t) : end;
+        return { position: mix(left, right, t), tangent: direction(left, right) };
+      }
+
+      function trimParameter(edge, length, reverse = false) {
+        if (length === 0) return reverse ? 1 : 0;
+        if (!edge.handle) return reverse ? 1 - length / edge.length : length / edge.length;
+        const anchor = reverse ? edge.end : edge.start;
+        let low = 0;
+        let high = 1;
+        for (let step = 0; step < 16; step++) {
+          const middle = (low + high) / 2;
+          const sample = edgeAt(edge, reverse ? 1 - middle : middle).position;
+          if (distance(anchor, sample) < length) low = middle;
+          else high = middle;
+        }
+        const t = (low + high) / 2;
+        return reverse ? 1 - t : t;
+      }
+
+      function roundedOutline(vertices, radii, controls = []) {
+        const count = vertices.length;
+        const next = (index) => (index + 1) % count;
+        const edges = vertices.map((start, i) => ({
+          start,
+          end: vertices[next(i)],
+          handle: controls[i],
+          length: distance(start, vertices[next(i)]),
+        }));
+        const trims = edges.map((edge, i) => {
+          const before = edgeAt(edges[(i + count - 1) % count], 1).tangent;
+          return radii[i] * Math.tan(angleBetween(before, edgeAt(edge, 0).tangent) / 2);
+        });
+        // Keep the tangent points ordered even at maximum rounding.
+        const scale = Math.min(1, ...edges.map((edge, i) => (0.99 * edge.length) / (trims[i] + trims[next(i)])));
+        const trimmed = edges.map((edge, i) => {
+          const from = trimParameter(edge, trims[i] * scale);
+          const to = trimParameter(edge, trims[next(i)] * scale, true);
+          const start = edgeAt(edge, from);
+          const end = edgeAt(edge, to);
+          if (!edge.handle) return { start, end, path: `L ${point(end.position)}` };
+          // A subsegment of a quadratic Bézier is itself a quadratic Bézier.
+          const handleDistance = distance(mix(edge.start, edge.handle, from), mix(edge.handle, edge.end, from));
+          const handle = offset(start.position, start.tangent, (to - from) * handleDistance);
+          return { start, end, path: `Q ${point(handle)} ${point(end.position)}` };
+        });
+        const path = trimmed.map(({ end, path }, i) => {
+          if (!radii[next(i)]) return path;
+          const start = trimmed[next(i)].start;
+          const angle = angleBetween(end.tangent, start.tangent);
+          // Use arc-like cubic handles aligned to the actual edge tangents.
+          const handle = (2 * distance(end.position, start.position)) / (3 * (1 + Math.cos(angle / 2)));
+          const a = offset(end.position, end.tangent, handle);
+          const b = offset(start.position, start.tangent, -handle);
+          return `${path} C ${point(a)} ${point(b)} ${point(start.position)}`;
+        });
+        return `M ${point(trimmed[0].start.position)} ${path.join(" ")} Z`;
+      }
+
+      const editor = document.getElementById("icon-editor");
+      const stem = document.getElementById("stem-radius");
+      const bay = document.getElementById("bay-radius");
+      const white = document.getElementById("white-mark");
+      const includeTile = document.getElementById("include-tile");
+      const stemValue = document.getElementById("stem-value");
+      const bayValue = document.getElementById("bay-value");
+      const mark = document.getElementById("roundhouse-mark");
+      const tile = document.getElementById("roundhouse-tile");
+      const download = document.getElementById("download-svg");
+      const exportNote = document.getElementById("export-note");
+      const copyState = document.getElementById("copy-state");
+      const svgSource = document.getElementById("svg-source");
+      editor.querySelectorAll("svg").forEach((svg) => svg.setAttribute("viewBox", VIEW_BOX));
+      for (const [attribute, value] of Object.entries(TILE)) tile.setAttribute(attribute, value);
+
+      function render() {
+        const stemRadius = stem.valueAsNumber;
+        const bayRadius = bay.valueAsNumber;
+        const color = white.checked ? "#ffffff" : "#000000";
+        const tileColor = white.checked ? "#000000" : "#ffffff";
+        const tileBorder = white.checked ? "#000000" : "#c9ccd0";
+        const outline = [
+          roundedOutline(
+            FRAME,
+            FRAME_CORNER_WEIGHTS.map((weight) => weight * stemRadius),
+          ),
+          ...BAYS.map(({ vertices, controls }) =>
+            roundedOutline(
+              vertices,
+              vertices.map(() => bayRadius),
+              controls,
+            ),
+          ),
+        ].join(" ");
+        mark.setAttribute("d", outline);
+        const { x, y, width, height } = mark.getBBox();
+        const position = `translate(${format((SIZE - width) / 2 - x)} ${format((SIZE - height) / 2 - y)})`;
+        mark.setAttribute("transform", position);
+        tile.setAttribute("fill", tileColor);
+        tile.setAttribute("stroke", tileBorder);
+        tile.setAttribute("display", includeTile.checked ? "inline" : "none");
+        editor.dataset.polarity = white.checked ? "white" : "black";
+        editor.dataset.tile = includeTile.checked;
+        stemValue.value = `${stemRadius} px`;
+        bayValue.value = `${bayRadius} px`;
+        const rect = Object.entries(TILE)
+          .map(([name, value]) => `${name}="${value}"`)
+          .join(" ");
+        const background = includeTile.checked ? `  <rect ${rect} fill="${tileColor}" stroke="${tileBorder}" />\n` : "";
+        svgSource.value = `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="${VIEW_BOX}">\n  <title>Roundhouse</title>\n${background}  <path fill="${color}" transform="${position}" d="${outline}" />\n</svg>\n`;
+        download.href = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgSource.value)}`;
+        exportNote.textContent = includeTile.checked
+          ? "The SVG includes the rounded tile."
+          : "The SVG has a transparent background.";
+        copyState.textContent = "";
+      }
+
+      for (const control of [stem, bay, white, includeTile]) control.addEventListener("input", render);
+      document.getElementById("reset-icon").addEventListener("click", () => {
+        stem.value = stem.defaultValue;
+        bay.value = bay.defaultValue;
+        white.checked = white.defaultChecked;
+        includeTile.checked = includeTile.defaultChecked;
+        svgSource.hidden = true;
+        render();
+      });
+      document.getElementById("copy-svg").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(svgSource.value);
+          copyState.textContent = "SVG copied.";
+        } catch {
+          svgSource.hidden = false;
+          svgSource.focus();
+          svgSource.select();
+          copyState.textContent = "SVG selected. Press Ctrl+C to copy.";
+        }
+      });
+      render();
+    </script>
+  </body>
+</html>

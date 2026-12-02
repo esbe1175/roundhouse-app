@@ -1,0 +1,9 @@
+{
+  "FFmpeg-LICENSE.txt": "https://raw.githubusercontent.com/FFmpeg/FFmpeg/9fc8c785e/LICENSE.md",
+  "mpv-LGPL-2.1.txt": "https://raw.githubusercontent.com/mpv-player/mpv/69e63f425a/LICENSE.LGPL",
+  "mpv-GPL-2.0.txt": "https://raw.githubusercontent.com/mpv-player/mpv/69e63f425a/LICENSE.GPL",
+  "react-remove-scroll-bar-MIT.txt": "https://raw.githubusercontent.com/theKashey/react-remove-scroll-bar/master/LICENSE",
+  "mpv-Copyright.txt": "https://raw.githubusercontent.com/mpv-player/mpv/69e63f425a/Copyright",
+  "FFmpeg-GPL-3.0.txt": "https://raw.githubusercontent.com/FFmpeg/FFmpeg/9fc8c785e/COPYING.GPLv3",
+  "Radix-MIT.txt": "https://raw.githubusercontent.com/radix-ui/primitives/main/LICENSE"
+}

@@ -1,0 +1,57 @@
+.rh-channel-search-platform {
+  position: relative;
+  flex-shrink: 0;
+}
+.rh-channel-search-platform > .mv-platform-logo {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  color: var(--text-secondary);
+}
+.rh-channel-search-platform .rhui-select {
+  width: 118px;
+  padding-left: 32px;
+}
+.rh-channel-search-section-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.rh-channel-search-section-label small {
+  color: var(--text-tertiary);
+}
+.rh-followed-suggestions .rh-search-results {
+  max-height: 240px;
+  overflow-y: auto;
+}
+.rh-channel-search-empty {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 18px 0 6px;
+}
+.rh-channel-search .rh-search-results > article,
+.rh-channel-search .rh-search-results > article > div {
+  min-width: 0;
+}
+.rh-channel-search .rh-search-results strong,
+.rh-channel-search .rh-search-results small {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .rh-channel-search .rh-add-form {
+    flex-wrap: wrap;
+  }
+  .rh-channel-search .rh-add-form > input {
+    width: calc(100% - 128px);
+  }
+  .rh-channel-search .rh-add-form > button {
+    margin-left: auto;
+  }
+}

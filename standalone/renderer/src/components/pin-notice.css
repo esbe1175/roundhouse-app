@@ -1,0 +1,94 @@
+.rh-pin-notice {
+  flex-shrink: 0;
+  min-width: 0;
+  margin: 8px 10px 0;
+  padding: 6px 9px 8px;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+}
+.rh-pin-heading,
+.rh-pin-source,
+.rh-pin-actions {
+  display: flex;
+  align-items: center;
+}
+.rh-pin-heading {
+  min-height: 24px;
+  gap: 7px;
+}
+.rh-pin-source {
+  flex-shrink: 0;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+.rh-pin-source > .mv-platform-logo {
+  width: 13px;
+  height: 13px;
+}
+.rh-pin-source > svg {
+  opacity: 0.65;
+}
+.rh-pin-author {
+  min-width: 0;
+  color: var(--text-tertiary);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.rh-pin-actions {
+  flex-shrink: 0;
+  gap: 2px;
+  margin-left: auto;
+}
+.rh-pin-actions > button {
+  display: grid;
+  place-items: center;
+  min-width: 25px;
+  height: 25px;
+  padding: 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+.rh-pin-actions > button:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.rh-pin-actions .rh-pin-unmute {
+  padding-inline: 7px;
+}
+.rh-pin-notice.is-expanded .rh-pin-expand svg {
+  transform: rotate(180deg);
+}
+.rh-pin-body {
+  max-height: 48px;
+  overflow: hidden;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: var(--text-primary);
+}
+.rh-pin-notice.is-expanded .rh-pin-body {
+  max-height: min(240px, 35vh);
+  overflow-y: auto;
+}
+.rh-pin-notice[data-muted="true"] {
+  padding-bottom: 6px;
+  background: transparent;
+}
+.rh-pin-notice[data-muted="true"] .rh-pin-source {
+  color: var(--text-tertiary);
+}
+.rh-pin-body a {
+  color: var(--text-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.rh-pin-body .stream-chat-emote-stack {
+  max-width: 100%;
+}

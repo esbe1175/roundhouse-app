@@ -1,0 +1,46 @@
+# Private configuration, runtime profiles and credentials
+.env
+.env.*
+!.env.example
+settings.json
+user-data/
+profiles/
+*.pfx
+*.p12
+*.key
+
+# Dependencies, downloaded player and generated build files
+node_modules/
+resources/mpv/
+native/build/
+.cache/
+.npm/
+.vite/
+
+# Electron/Vite output, installers and test artifacts
+out/
+dist/
+artifacts/
+coverage/
+playwright-report/
+test-results/
+*.lcov
+*.tsbuildinfo
+*.tgz
+
+# Logs, crash reports and local editor state
+logs/
+*.log
+*.log.*
+*.dmp
+report.*.json
+.eslintcache
+.vs/
+.idea/
+*.user
+*.suo
+*.swp
+*.tmp
+.DS_Store
+Thumbs.db
+Desktop.ini

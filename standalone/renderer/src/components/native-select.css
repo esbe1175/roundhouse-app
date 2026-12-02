@@ -1,0 +1,40 @@
+.rh-native-select {
+  position: relative;
+  display: inline-grid;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.rh-native-select > select,
+.rh-native-select > select:open {
+  appearance: none;
+  background-image: none;
+  padding-inline-end: 28px;
+}
+.rh-native-select-chevron {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-secondary);
+}
+.rh-native-select:has(> select:disabled) > .rh-native-select-chevron {
+  opacity: 0.4;
+}
+.rh-library-bar .rh-native-select {
+  width: 125px;
+}
+.rh-channel-search-platform > .mv-platform-logo {
+  z-index: 1;
+}
+.rh-native-select.rh-native-select-glow {
+  width: 130px;
+  max-width: 60%;
+}
+.rh-native-select.rh-native-select-glow > select {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  padding-inline-end: 28px;
+}

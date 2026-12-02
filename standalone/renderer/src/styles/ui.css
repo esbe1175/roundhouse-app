@@ -1,0 +1,10 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@plugin "daisyui" {
+  themes: false;
+  root: ".rh-app";
+  include: button, badge, input, select, card;
+  prefix: "rhui-";
+  logs: false;
+}

@@ -1,0 +1,62 @@
+{
+  "name": "roundhouse",
+  "version": "1.0.0",
+  "description": "Standalone desktop stream viewer and chat for Kick, Twitch and future platforms",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=10"
+  },
+  "main": "./standalone/out/main/index.js",
+  "scripts": {
+    "setup": "node scripts/bootstrap.cjs",
+    "notices": "node scripts/generate-notices.cjs",
+    "verify:package": "node scripts/verify-package.cjs",
+    "format": "prettier --write .",
+    "lint": "eslint standalone scripts tests --ext .js,.jsx,.cjs,.mjs --quiet",
+    "lint:fix": "eslint standalone scripts tests --ext .js,.jsx,.cjs,.mjs,.ts,.tsx --fix",
+    "start": "cross-env NODE_ENV=production electron-vite preview --config standalone/electron.vite.config.mjs",
+    "dev": "cross-env NODE_ENV=development electron-vite dev --config standalone/electron.vite.config.mjs",
+    "dev-hr": "cross-env NODE_ENV=development electron-vite dev --config standalone/electron.vite.config.mjs --watch",
+    "build": "cross-env NODE_ENV=production electron-vite build --config standalone/electron.vite.config.mjs",
+    "build:unpack": "node scripts/package.cjs dir",
+    "build:win": "node scripts/package.cjs nsis",
+    "build:native": "node scripts/build-native.cjs",
+    "setup:mpv": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-mpv.ps1",
+    "test": "node --test tests/*.test.mjs",
+    "test:desktop": "node tests/standalone-desktop.cjs",
+    "test:player": "node tests/player-latency.cjs",
+    "test:native": "node scripts/test-native.cjs"
+  },
+  "dependencies": {
+    "@radix-ui/react-dropdown-menu": "^2.1.15",
+    "dotenv": "^16.4.7",
+    "electron-store": "^10.0.1",
+    "iconoir-react": "7.12.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-virtuoso": "^4.12.7"
+  },
+  "devDependencies": {
+    "@electron/asar": "3.4.1",
+    "@playwright/test": "^1.63.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "7zip-bin": "^5.2.0",
+    "cross-env": "^7.0.3",
+    "daisyui": "^5.7.47",
+    "electron": "^44.4.2",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^3.0.0",
+    "esbuild": "0.25.3",
+    "eslint": "^8.57.1",
+    "eslint-plugin-react": "^7.37.5",
+    "node-gyp": "^11.4.2",
+    "prettier": "^3.9.8",
+    "sass-embedded": "^1.87.0",
+    "tailwindcss": "^4.3.3",
+    "vite": "^6.1.0"
+  },
+  "productName": "Roundhouse"
+}

@@ -1,0 +1,270 @@
+.rh-settings-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-top: 18px;
+  border: 1px solid var(--border-primary);
+  border-radius: 9px;
+  background: var(--bg-primary);
+}
+.rh-settings-tabs > button {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+}
+.rh-settings-tabs > button:hover {
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+}
+.rh-settings-tabs > button[aria-selected="true"] {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+.rh-settings-dialog .rh-preferences {
+  margin-top: 16px;
+}
+.rh-preferences > [role="tabpanel"][hidden] {
+  display: none;
+}
+.rh-settings-dialog .rh-glow-settings {
+  margin-top: 0;
+}
+.rh-chat-settings {
+  padding: 14px 16px 0;
+  margin-bottom: 14px;
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+}
+.rh-chat-settings h3 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text-secondary);
+}
+.rh-settings-dialog .rh-chat-settings label {
+  min-height: 42px;
+  padding: 11px 0;
+  gap: 16px;
+}
+.rh-chat-settings > label:last-child,
+.rh-chat-settings fieldset > label:last-child {
+  border-bottom: 0;
+}
+.rh-chat-settings fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.rh-chat-settings fieldset:disabled {
+  opacity: 0.4;
+}
+.rh-chat-settings label:has(> input:disabled) {
+  opacity: 0.4;
+}
+.rh-pin-platform-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.rh-pin-platform-label > .mv-platform-logo {
+  width: 15px;
+  height: 15px;
+}
+.rh-chat-destination-settings {
+  padding-bottom: 4px;
+}
+.rh-playback-source-settings > p {
+  margin: 8px 0;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.rh-playback-source-settings > label > span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rh-playback-source-settings small {
+  color: var(--text-tertiary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.rh-playback-source-settings > label {
+  border-top: 1px solid var(--border-primary);
+}
+.rh-chat-priority {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rh-chat-priority > li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-primary);
+  font-size: 12px;
+}
+.rh-chat-priority > li:last-child {
+  border-bottom: 0;
+}
+.rh-chat-priority-rank {
+  width: 14px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.rh-chat-priority small,
+.rh-chat-priority [data-unavailable="true"] {
+  color: var(--text-tertiary);
+}
+.rh-chat-priority small {
+  font-size: 10px;
+}
+.rh-chat-priority-actions {
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+}
+.rh-appearance-settings {
+  margin-bottom: 12px;
+  padding: 16px;
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+  background: var(--bg-secondary);
+}
+.rh-appearance-settings h3 {
+  margin: 0 0 13px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.rh-accent-label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.rh-accent-controls,
+.rh-accent-presets {
+  display: flex;
+  align-items: center;
+}
+.rh-accent-controls {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.rh-accent-presets {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rh-accent-swatch {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--border-secondary);
+  border-radius: 50%;
+  background: var(--accent-swatch-color);
+  cursor: pointer;
+}
+.rh-accent-swatch[aria-pressed="true"] {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+}
+.rh-preferences .rh-accent-custom {
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+.rh-accent-custom input {
+  width: 32px;
+  height: 30px;
+  padding: 3px;
+  border: 1px solid var(--border-secondary);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  cursor: pointer;
+}
+.rh-accent-custom input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.rh-accent-custom input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 3px;
+}
+.rh-accent-controls .rh-accent-reset {
+  margin-left: auto;
+}
+.rh-glow-settings {
+  margin-top: 24px;
+  padding: 0 16px 14px;
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+  background: var(--bg-secondary);
+}
+.rh-preferences .rh-glow-section-heading {
+  padding: 16px 0;
+}
+.rh-glow-settings fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.rh-glow-settings fieldset:disabled {
+  opacity: 0.4;
+}
+.rh-glow-settings .rh-glow-range {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(260px, 60%);
+}
+.rh-glow-settings input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--color-primary);
+}
+.rh-glow-settings output {
+  width: 36px;
+  text-align: right;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.rh-glow-settings select {
+  min-width: 130px;
+  max-width: 60%;
+  padding: 7px 10px;
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+.rh-glow-settings .rh-glow-reset {
+  display: flex;
+  margin: 12px 0 0 auto;
+}
+
+.rh-notification-settings > label > span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rh-notification-settings small {
+  color: var(--text-tertiary);
+  font-size: 11px;
+  line-height: 1.5;
+}

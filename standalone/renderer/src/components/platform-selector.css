@@ -1,0 +1,98 @@
+.rh-platform-selector {
+  position: relative;
+  flex-shrink: 0;
+}
+.rh-platform-selector > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 8px;
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  font-size: 11px;
+  cursor: pointer;
+}
+.rh-platform-selector > button:hover,
+.rh-platform-selector > button[aria-expanded="true"] {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.rh-platform-selector > button:focus-visible,
+.rh-platform-selector-menu button:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 2px;
+}
+.rh-platform-selector > button .mv-platform-logo {
+  width: 14px;
+  height: 14px;
+}
+.rh-platform-selector.is-icon-only > button {
+  padding: 5px 6px;
+}
+.rh-platform-selector-xs > button {
+  min-height: 26px;
+  padding: 4px 6px;
+}
+.rh-platform-selector-chevron {
+  flex-shrink: 0;
+  opacity: 0.65;
+}
+.rh-platform-selector-menu {
+  position: fixed;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--border-secondary);
+  border-radius: 7px;
+  min-width: 150px;
+  max-height: 250px;
+  overflow-y: auto;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  box-shadow: 0 6px 24px var(--shadow);
+  z-index: 50;
+}
+.rh-platform-selector-menu[open] {
+  display: flex;
+  flex-direction: column;
+}
+.rh-platform-selector-menu button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 31px;
+  border: 0;
+  padding: 6px 9px;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.rh-platform-selector-menu button.is-active,
+.rh-platform-selector-menu button:hover {
+  background: var(--bg-tertiary);
+}
+.rh-platform-selector-menu button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+.rh-platform-selector-menu button[data-inactive="true"] {
+  opacity: 0.45;
+}
+.rh-platform-selector-menu button[data-inactive="true"]:hover,
+.rh-platform-selector-menu button[data-inactive="true"].is-active {
+  opacity: 0.8;
+}
+.rh-platform-selector-menu .mv-platform-logo {
+  width: 15px;
+  height: 15px;
+}
+.rh-platform-selector-check {
+  margin-left: auto;
+  color: var(--text-secondary);
+}
